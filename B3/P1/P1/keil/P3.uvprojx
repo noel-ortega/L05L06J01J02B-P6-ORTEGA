@@ -479,6 +479,16 @@
               <FileType>5</FileType>
               <FilePath>..\src\Thread.h</FilePath>
             </File>
+            <File>
+              <FileName>rgb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\rgb.c</FilePath>
+            </File>
+            <File>
+              <FileName>rgb.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\src\rgb.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

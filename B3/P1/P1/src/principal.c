@@ -16,12 +16,6 @@ static osThreadId_t tid_Principal;
 
 /* ========================= VARIABLES GLOBALES ========================= */
 typedef enum {
-    MODO_NORMAL = 0,
-    MODO_CONFIG = 1,
-    MODO_REPOSO = 2   
-} Modo_Sistema_t;
-
-typedef enum {
     CAMPO_HORAS = 0,
     CAMPO_MINUTOS = 1,
     CAMPO_SEGUNDOS = 2
@@ -35,7 +29,7 @@ volatile float corriente_max = 0;
 volatile float tension_min = 10;
 volatile float tension_max = 0;
 
-volatile Modo_Sistema_t modo_sistema = MODO_NORMAL;
+volatile Modo_Sistema_t modo_sistema = MODO_REPOSO;
 static Campo_Hora_t campo_sel = CAMPO_HORAS;
 static uint8_t horas_cfg = 0;
 static uint8_t minutos_cfg = 0;
@@ -173,11 +167,11 @@ static void Procesar_Joystick(const MSGQUEUE_JOY_t *ev)
             switch (ev->tecla)
             {
                 case JOY_TECLA_RIGHT:
-                    vista = (vista >= 3U) ? 1U : (uint8_t)(vista + 1U);
+                    vista = (vista >= 4) ? 1 : (uint8_t)(vista + 1);
                     break;
 
                 case JOY_TECLA_LEFT:
-                    vista = (vista <= 1U) ? 3U : (uint8_t)(vista - 1U);
+                    vista = (vista <= 1) ? 4 : (uint8_t)(vista - 1);
                     break;
 
                 case JOY_TECLA_UP:
@@ -363,6 +357,13 @@ static void Thread_Principal(void *argument)
                                  tension_max,
                                  tension_min);
                         break;
+												
+										case 4:
+											float potencia = corriente_principal*tension_principal;
+											snprintf((char *)buf_l2, sizeof(buf_l2), "P:%.2fW", 
+												(potencia));
+											
+											break;
 
                     default:
                         vista = 1;

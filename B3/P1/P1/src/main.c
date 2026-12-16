@@ -30,6 +30,7 @@
 #include "clock.h"
 #include "pwm.h"
 #include "com.h"
+#include "rgb.h"
 
 #ifdef _RTE_
 #include "RTE_Components.h"             // Component selection
@@ -142,6 +143,9 @@ int main(void)
         Error_Handler();
 
    if (Init_Thread_COM() != 0)
+        Error_Handler();
+	 
+	  if (Init_Thread_RGB() != 0)
         Error_Handler();
 	 
 
