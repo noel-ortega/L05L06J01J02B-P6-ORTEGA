@@ -23,6 +23,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "mod_LCD.h"
 
 #ifdef _RTE_
 #include "RTE_Components.h"             // Component selection
@@ -62,7 +63,6 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority) {
   return HAL_OK;
 }
 #endif
-#include "Thread.h"
 /** @addtogroup STM32F4xx_HAL_Examples
   * @{
   */
@@ -117,9 +117,12 @@ int main(void)
   /* Initialize CMSIS-RTOS2 */
   osKernelInitialize ();
 
+
+	Init_th_LCD();
+	Init_th_LCD_test();
+
   /* Create thread functions that start executing, 
   Example: osThreadNew(app_main, NULL, NULL); */
-  Init_Thread();
   /* Start thread execution */
   osKernelStart();
 #endif

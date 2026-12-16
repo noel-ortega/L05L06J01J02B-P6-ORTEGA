@@ -8,7 +8,6 @@
 osThreadId_t tid_Thread;                        // thread id
 int Init_Thread (void);  
 void Thread (void *argument);                   // thread function
-
 GPIO_InitTypeDef led_ld1 = { 
         .Pin = GPIO_PIN_0,
         .Mode = GPIO_MODE_OUTPUT_PP,
@@ -30,7 +29,6 @@ typedef struct  {
 
 mygpio_pin pinB0;
 mygpio_pin pinB7;
-
 int Init_Thread (void) {
  
 	// Initialize LEDS
